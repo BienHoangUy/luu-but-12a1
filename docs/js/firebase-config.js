@@ -22,8 +22,8 @@ export const ADMIN_EMAILS = [
 // bạn có thể điền Cloudinary Unsigned Upload Preset để Admin tải ảnh & video trực tiếp từ máy tính.
 // Nếu để trống, web sẽ thử tải lên Firebase Storage (yêu cầu gói Blaze) hoặc dùng chế độ dán link YouTube/URL.
 export const CLOUDINARY_CONFIG = {
-    cloudName: "",
-    uploadPreset: "",
+    cloudName: "h1lawgk5",
+    uploadPreset: "luubut12a1",
 };
 
 export function isFirebaseConfigured() {
