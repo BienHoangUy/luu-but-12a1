@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Quản Trị Admin — Lưu Bút Thanh Xuân 12A1</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <div class="setup-banner" id="setupBanner" style="display: none;">
+        <div class="container setup-banner-inner">
+            <span>
+                ⚠️ <strong>Chế độ xem thử (Demo):</strong> Chưa kết nối Firebase. Tài khoản thử: <code>admin12a1@gmail.com</code> / <code>123456</code>.
+            </span>
+            <a href="./DEPLOY_GITHUB_FIREBASE.md" target="_blank" class="btn btn-secondary btn-sm">📘 Xem hướng dẫn gắn Firebase</a>
+        </div>
+    </div>
+
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <a href="./index.html" class="brand">
+                <div class="brand-mark">🛡️</div>
+                <div class="brand-text">
+                    <span class="brand-title">Admin Studio · Lưu Bút Thanh Xuân 12A1</span>
+                    <span class="brand-sub">Quản lý video, hình ảnh &amp; album kỷ niệm</span>
+                </div>
+            </a>
+
+            <div class="nav-actions" id="admNavActions">
+                <a href="./index.html" class="btn btn-secondary btn-sm">← Xem Trang Chủ</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="admin-shell">
+        <div class="container">
+            <div class="admin-login-card" id="adminLoginCard">
+                <h2 class="modal-title" style="margin-bottom: 6px;">🔐 Đăng nhập Quản Trị Viên</h2>
+                <p style="font-size: 0.9rem; color: var(--ink-soft); margin-top: 0; margin-bottom: 18px;">
+                    Đăng nhập bằng tài khoản Admin đã cấu hình trong Firebase Authentication.
+                </p>
+                <form id="adminPageLoginForm">
+                    <div class="form-group">
+                        <label class="form-label" for="adminLoginEmail">Email Admin</label>
+                        <input type="email" class="input" id="adminLoginEmail" placeholder="admin12a1@gmail.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="adminLoginPass">Mật khẩu</label>
+                        <input type="password" class="input" id="adminLoginPass" placeholder="Nhập mật khẩu..." required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Vào Trang Quản Trị</button>
+                </form>
+            </div>
+
+            <div id="adminDashboard" style="display: none;">
+                <div class="stats-row" style="margin-bottom: 24px;">
+                    <div class="stat-card">
+                        <div class="stat-value" id="admStatTotal">0</div>
+                        <div class="stat-label">Tổng kỷ niệm</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="admStatVideos">0</div>
+                        <div class="stat-label">Video</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="admStatImages">0</div>
+                        <div class="stat-label">Hình ảnh</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="admStatAlbums">0</div>
+                        <div class="stat-label">Album</div>
+                    </div>
+                </div>
+
+                <div class="admin-tabs">
+                    <button class="admin-tab-btn active" data-tab="uploadTab">➕ Thêm Video / Hình Ảnh</button>
+                    <button class="admin-tab-btn" data-tab="manageTab">📋 Danh Sách Kỷ Niệm</button>
+                    <button class="admin-tab-btn" data-tab="albumTab">🗂️ Album &amp; Tài Khoản</button>
+                </div>
+
+                <!-- Tab 1: Upload / Add -->
+                <section class="admin-panel" id="uploadTab">
+                    <h2 class="modal-title" style="margin-bottom: 16px;">Thêm Video hoặc Hình Ảnh Kỷ Niệm</h2>
+                    <form id="adminMemoryForm" style="max-width: 720px;">
+                        <div class="source-switch">
+                            <button type="button" class="active" data-source="link">🔗 Dán Link YouTube / URL</button>
+                            <button type="button" data-source="upload">📤 Tải tệp từ máy tính</button>
+                        </div>
+                        <input type="hidden" id="admSourceMode" value="link">
+
+                        <div id="admLinkFields">
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label class="form-label" for="admLinkType">Loại kỷ niệm</label>
+                                    <select id="admLinkType" class="input">
+                                        <option value="video">Video (YouTube / Link MP4)</option>
+                                        <option value="image">Hình ảnh (URL)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="admLinkThumb">URL ảnh bìa (tuỳ chọn)</label>
+                                    <input type="url" id="admLinkThumb" class="input" placeholder="https://...">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="admLinkUrl">Đường dẫn Video / Hình ảnh</label>
+                                <input type="url" id="admLinkUrl" class="input" placeholder="https://www.youtube.com/watch?v=... hoặc https://...">
+                            </div>
+                        </div>
+
+                        <div id="admUploadFields" style="display: none;">
+                            <div class="form-group">
+                                <label class="form-label">Chọn Video hoặc Hình ảnh</label>
+                                <div class="dropzone" id="admDropzone">
+                                    <div>📁 Kéo thả video/ảnh vào đây hoặc <strong>bấm để chọn tệp</strong></div>
+                                    <div style="font-size: 0.8rem; color: var(--ink-muted); margin-top: 4px;">
+                                        Tự động dùng Cloudinary (nếu đã điền ở firebase-config.js) hoặc Firebase Storage
+                                    </div>
+                                    <div class="dropzone-name" id="admFileName"></div>
+                                    <input type="file" id="admFileInput" accept="video/*,image/*" hidden>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="admTitle">Tiêu đề kỷ niệm *</label>
+                            <input type="text" id="admTitle" class="input" placeholder="VD: Video tổng kết Hội Trại 26/3" required>
+                        </div>
+
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label class="form-label" for="admAlbum">Album / Chủ đề</label>
+                                <select id="admAlbum" class="input"></select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="admDate">Ngày diễn ra</label>
+                                <input type="date" id="admDate" class="input">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="admDesc">Mô tả / Câu chuyện kỷ niệm</label>
+                            <textarea id="admDesc" class="textarea" rows="3" placeholder="Ghi lại kỷ niệm đáng nhớ của buổi hôm đó..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="checkbox-row">
+                                <input type="checkbox" id="admFeatured">
+                                <span>Đánh dấu là kỷ niệm nổi bật (Spotlight)</span>
+                            </label>
+                        </div>
+
+                        <div class="progress-wrap" id="admProgressWrap">
+                            <div style="display:flex; justify-content:space-between; font-size:0.82rem; margin-bottom:4px;">
+                                <span>Đang tải lên...</span>
+                                <span id="admProgressText">0%</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" id="admProgressFill"></div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" id="admSubmitBtn" style="margin-top: 8px;">
+                            🚀 Đăng tải kỷ niệm
+                        </button>
+                    </form>
+                </section>
+
+                <!-- Tab 2: Manage Memories -->
+                <section class="admin-panel" id="manageTab" style="display: none;">
+                    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px;">
+                        <h2 class="modal-title">Danh sách toàn bộ kỷ niệm</h2>
+                        <input type="search" id="admSearchInput" class="input" style="max-width: 280px;" placeholder="Tìm kiếm trong kho...">
+                    </div>
+                    <div class="admin-table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Xem trước</th>
+                                    <th>Tiêu đề</th>
+                                    <th>Loại</th>
+                                    <th>Album</th>
+                                    <th>Ngày</th>
+                                    <th>Tương tác</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admMemoriesTableBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Tab 3: Albums & Account -->
+                <section class="admin-panel" id="albumTab" style="display: none;">
+                    <div class="form-row-2" style="gap: 28px; align-items: start;">
+                        <div>
+                            <h3 class="modal-title" style="margin-bottom: 12px;">🗂️ Quản lý Chuyên mục / Album</h3>
+                            <form id="createAlbumForm" style="display:flex; flex-direction:column; gap:10px; margin-bottom:18px;">
+                                <input type="text" id="newAlbumName" class="input" placeholder="Tên Album mới (VD: Bế Giảng 2025)" required>
+                                <input type="text" id="newAlbumDesc" class="input" placeholder="Mô tả ngắn (tuỳ chọn)">
+                                <button type="submit" class="btn btn-primary btn-sm" style="align-self:flex-start;">+ Tạo Album</button>
+                            </form>
+                            <div id="admAlbumsList" style="display:flex; flex-direction:column; gap:8px;"></div>
+                        </div>
+
+                        <div>
+                            <h3 class="modal-title" style="margin-bottom: 12px;">🔑 Đặt lại mật khẩu Admin</h3>
+                            <p style="font-size: 0.88rem; color: var(--ink-soft); margin-top: 0;">
+                                Bấm nút bên dưới để Firebase gửi link đặt lại mật khẩu về email Admin đang đăng nhập.
+                            </p>
+                            <button type="button" class="btn btn-secondary" id="sendResetPwBtn">📧 Gửi email đổi mật khẩu</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Edit Modal -->
+    <div class="modal-backdrop" id="admEditModal" aria-hidden="true">
+        <div class="modal-dialog" role="dialog" aria-modal="true">
+            <div class="modal-header">
+                <h3 class="modal-title">✏️ Chỉnh sửa kỷ niệm</h3>
+                <button class="btn btn-ghost btn-icon" data-close-modal="admEditModal">✕</button>
+            </div>
+            <div class="modal-body">
+                <form id="admEditForm">
+                    <input type="hidden" id="admEditId">
+                    <div class="form-group">
+                        <label class="form-label" for="admEditTitle">Tiêu đề</label>
+                        <input type="text" id="admEditTitle" class="input" required>
+                    </div>
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label class="form-label" for="admEditAlbum">Album</label>
+                            <select id="admEditAlbum" class="input"></select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="admEditDate">Ngày kỷ niệm</label>
+                            <input type="date" id="admEditDate" class="input">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="admEditDesc">Mô tả</label>
+                        <textarea id="admEditDesc" class="textarea" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="checkbox-row">
+                            <input type="checkbox" id="admEditFeatured">
+                            <span>Ghim nổi bật</span>
+                        </label>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%;">Lưu thay đổi</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script type="module" src="./js/admin.js"></script>
+</body>
+</html>

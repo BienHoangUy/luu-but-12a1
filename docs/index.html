@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lưu Bút Thanh Xuân 12A1 — Kỷ Niệm Tuổi Học Trò</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <div class="setup-banner" id="setupBanner" style="display: none;">
+        <div class="container setup-banner-inner">
+            <span>
+                ⚠️ <strong>Chế độ xem thử (Demo):</strong> Chưa kết nối Firebase. Dữ liệu chỉ lưu tạm trên trình duyệt này. Admin thử nghiệm: <code>admin12a1@gmail.com</code> / <code>123456</code>.
+            </span>
+            <a href="./DEPLOY_GITHUB_FIREBASE.md" target="_blank" class="btn btn-secondary btn-sm">📘 Xem hướng dẫn gắn Firebase</a>
+        </div>
+    </div>
+
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <a href="./index.html" class="brand">
+                <div class="brand-mark">🎞️</div>
+                <div class="brand-text">
+                    <span class="brand-title">Lưu Bút Thanh Xuân 12A1</span>
+                    <span class="brand-sub">Kho video &amp; hình ảnh kỷ niệm tuổi học trò</span>
+                </div>
+            </a>
+
+            <div class="nav-actions" id="navActions">
+                <button class="btn btn-secondary btn-sm" id="openLoginBtn">🔐 Đăng nhập Admin</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-grid">
+                <div>
+                    <div class="hero-eyebrow">✨ Thước phim thanh xuân · Hội trại &amp; Sân trường</div>
+                    <h1 class="hero-title">
+                        Nơi cất giữ những <span>khoảnh khắc rực rỡ</span> nhất tuổi học trò
+                    </h1>
+                    <p class="hero-desc">
+                        Tổng hợp những video văn nghệ, đêm lửa trại, chuyến dã ngoại và những bức ảnh kỷ yếu đáng nhớ của cả lớp — để bất cứ khi nào mở lại, thanh xuân vẫn còn nguyên vẹn.
+                    </p>
+                    <div class="stats-row">
+                        <div class="stat-card">
+                            <div class="stat-value" id="statVideos">0</div>
+                            <div class="stat-label">Video kỷ niệm</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="statImages">0</div>
+                            <div class="stat-label">Bức ảnh</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="statAlbums">0</div>
+                            <div class="stat-label">Chuyên mục</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="statLikes">0</div>
+                            <div class="stat-label">Lượt thả tim</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="spotlightContainer"></div>
+            </div>
+        </section>
+
+        <section class="controls-section">
+            <div class="container">
+                <div class="controls-box">
+                    <div class="controls-top">
+                        <div class="type-tabs" role="tablist">
+                            <button class="type-tab active" data-type="all">Tất cả</button>
+                            <button class="type-tab" data-type="video">🎬 Video</button>
+                            <button class="type-tab" data-type="image">📷 Hình ảnh</button>
+                        </div>
+
+                        <div class="search-sort">
+                            <div class="search-input-wrap">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <path d="m21 21-4.3-4.3"></path>
+                                </svg>
+                                <input type="search" id="searchInput" class="input" placeholder="Tìm theo tiêu đề, kỷ niệm...">
+                            </div>
+                            <select id="sortSelect" class="select" aria-label="Sắp xếp">
+                                <option value="newest">Nổi bật &amp; Mới nhất</option>
+                                <option value="recent_added">Vừa đăng gần đây</option>
+                                <option value="popular">Nhiều tim nhất</option>
+                                <option value="oldest">Cũ nhất trước</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="album-pills" id="albumPills">
+                        <button class="album-pill active" data-album="">Tất cả chủ đề</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="gallery-section">
+            <div class="container">
+                <div class="gallery-grid" id="galleryGrid"></div>
+                <div class="empty-state" id="emptyState" style="display: none;">
+                    <h3>Chưa có kỷ niệm nào phù hợp</h3>
+                    <p>Hãy thử đổi từ khoá tìm kiếm, chọn chủ đề khác hoặc đăng nhập Admin để thêm video và hình ảnh mới.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            Lưu Bút Thanh Xuân 12A1 · Kho lưu trữ Video &amp; Hình Ảnh Kỷ Niệm Tuổi Học Trò
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div class="modal-backdrop" id="lightboxModal" aria-hidden="true">
+        <div class="modal-dialog lightbox-dialog" role="dialog" aria-modal="true">
+            <div class="lightbox-stage" id="lightboxStage">
+                <button class="lightbox-nav prev" id="lightboxPrev" title="Kỷ niệm trước">&#10094;</button>
+                <div id="lightboxMediaWrap" style="width:100%; display:flex; justify-content:center; align-items:center;"></div>
+                <button class="lightbox-nav next" id="lightboxNext" title="Kỷ niệm tiếp theo">&#10095;</button>
+            </div>
+            <div class="lightbox-sidebar">
+                <div class="lightbox-close-row">
+                    <span class="badge badge-image" id="lightboxAlbumBadge">Chuyên mục</span>
+                    <button class="btn btn-ghost btn-icon" id="closeLightboxBtn" title="Đóng (Esc)">✕</button>
+                </div>
+                <h2 class="lightbox-title" id="lightboxTitle"></h2>
+                <p class="lightbox-desc" id="lightboxDesc"></p>
+
+                <div class="lightbox-stats">
+                    <button class="like-btn" id="lightboxLikeBtn">❤️ <span id="lightboxLikes">0</span></button>
+                    <span style="font-size:0.84rem; color: var(--ink-muted);">👁️ <span id="lightboxViews">0</span> lượt xem</span>
+                    <span style="font-size:0.84rem; color: var(--ink-muted);" id="lightboxDate"></span>
+                </div>
+
+                <h4 class="comments-heading">✍️ Lưu bút bạn bè (<span id="commentsCount">0</span>)</h4>
+                <form class="comment-form" id="commentForm">
+                    <input type="text" class="input" id="commentAuthor" placeholder="Tên bạn (VD: Minh Anh - 12A1)">
+                    <textarea class="textarea" id="commentContent" rows="2" placeholder="Viết vài dòng kỷ niệm vào lưu bút..."></textarea>
+                    <button type="submit" class="btn btn-primary btn-sm">Gửi lưu bút</button>
+                </form>
+                <div class="comments-list" id="commentsList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div class="modal-backdrop" id="loginModal" aria-hidden="true">
+        <div class="modal-dialog" role="dialog" aria-modal="true">
+            <div class="modal-header">
+                <h3 class="modal-title">🔐 Đăng nhập Admin</h3>
+                <button class="btn btn-ghost btn-icon" data-close-modal="loginModal">✕</button>
+            </div>
+            <div class="modal-body">
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label class="form-label" for="loginEmail">Email Admin (Firebase Auth)</label>
+                        <input type="email" class="input" id="loginEmail" placeholder="admin12a1@gmail.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="loginPassword">Mật khẩu</label>
+                        <input type="password" class="input" id="loginPassword" placeholder="Nhập mật khẩu Admin..." required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Đăng nhập</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Add / Edit Memory Modal -->
+    <div class="modal-backdrop" id="memoryModal" aria-hidden="true">
+        <div class="modal-dialog" role="dialog" aria-modal="true">
+            <div class="modal-header">
+                <h3 class="modal-title" id="memoryModalTitle">➕ Thêm Video / Hình Ảnh Kỷ Niệm</h3>
+                <button class="btn btn-ghost btn-icon" data-close-modal="memoryModal">✕</button>
+            </div>
+            <div class="modal-body">
+                <form id="memoryForm">
+                    <input type="hidden" id="editMemoryId" value="">
+
+                    <div id="sourceModeSection">
+                        <div class="source-switch">
+                            <button type="button" class="active" data-source="link">🔗 Link YouTube / URL</button>
+                            <button type="button" data-source="upload">📤 Tải tệp lên Cloud</button>
+                        </div>
+                        <input type="hidden" id="sourceModeInput" value="link">
+
+                        <div id="linkFields">
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label class="form-label" for="linkMediaType">Loại kỷ niệm</label>
+                                    <select id="linkMediaType" class="input">
+                                        <option value="video">Video (YouTube hoặc MP4 URL)</option>
+                                        <option value="image">Hình ảnh (URL)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="linkThumbUrl">Ảnh đại diện (tuỳ chọn)</label>
+                                    <input type="url" id="linkThumbUrl" class="input" placeholder="https://...">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="linkMediaUrl">Đường dẫn Video / Hình ảnh</label>
+                                <input type="url" id="linkMediaUrl" class="input" placeholder="https://www.youtube.com/watch?v=... hoặc link MP4/Ảnh">
+                            </div>
+                        </div>
+
+                        <div id="uploadFields" style="display: none;">
+                            <div class="form-group">
+                                <label class="form-label">Chọn Video hoặc Hình ảnh (qua Cloudinary hoặc Firebase Storage)</label>
+                                <div class="dropzone" id="mediaDropzone">
+                                    <div>📁 Kéo thả tệp vào đây hoặc <strong>bấm để chọn tệp</strong></div>
+                                    <div style="font-size: 0.78rem; color: var(--ink-muted); margin-top: 4px;">Hỗ trợ Cloudinary (miễn phí không cần thẻ) hoặc Firebase Storage</div>
+                                    <div class="dropzone-name" id="mediaFileName"></div>
+                                    <input type="file" id="mediaFileInput" accept="video/*,image/*" hidden>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="memTitle">Tiêu đề kỷ niệm *</label>
+                        <input type="text" id="memTitle" class="input" placeholder="VD: Đêm lửa trại Hội Trại 26/3 lớp 12A1" required>
+                    </div>
+
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label class="form-label" for="memAlbum">Chuyên mục / Album</label>
+                            <select id="memAlbum" class="input"></select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="memDate">Ngày kỷ niệm</label>
+                            <input type="date" id="memDate" class="input">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="memDesc">Câu chuyện / Lời nhắn</label>
+                        <textarea id="memDesc" class="textarea" rows="3" placeholder="Kể lại đôi dòng về khoảnh khắc này..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox-row">
+                            <input type="checkbox" id="memFeatured">
+                            <span>Ghim làm kỷ niệm nổi bật (hiển thị đầu trang)</span>
+                        </label>
+                    </div>
+
+                    <div class="progress-wrap" id="uploadProgressWrap">
+                        <div style="display:flex; justify-content:space-between; font-size:0.8rem; margin-bottom:4px;">
+                            <span>Đang tải lên...</span>
+                            <span id="uploadProgressText">0%</span>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" id="uploadProgressFill"></div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="memorySubmitBtn" style="width: 100%; margin-top: 8px;">
+                        Lưu kỷ niệm
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script type="module" src="./js/app.js"></script>
+</body>
+</html>
